@@ -1,0 +1,11 @@
+kind,scenario,raw_label,header_line,rows,features,missing_values,infinite_values,exact_duplicate_rows,repeats_ignoring_time_and_counter,constant_columns,time_start,time_end
+network,Normal,benign,1,9425,37,0,0,0,190,3,28105.9752,54392.41903
+physical,Normal,benign,9427,4290,16,0,0,0,1,0,28123.02875,54385.24152
+network,De-auth DoS,DoS attack,13718,11671,37,0,0,0,18,3,22568.17554,27406.48949
+physical,De-auth DoS,DoS,25390,973,16,0,0,0,29,0,22615.81999,27674.09387
+network,Replay,Replay,26364,12006,37,0,0,0,336,3,16369.54164,45525.12553
+physical,Replay,Replay,38371,973,16,0,0,0,33,0,16385.31522,45518.30896
+network,Evil Twin,evil_twin,39345,5683,34,0,0,0,85,14,1683996559.0,1684019108.0
+physical,Evil Twin,evil_twin,45029,5473,21,0,0,11,490,4,1683978560.0,1684001104.0
+network,False Data Injection,FDI,50503,3473,34,0,0,0,1332,11,1693963539.0,1694818314.0
+physical,False Data Injection,FDI,53977,807,31,0,0,0,0,1,,

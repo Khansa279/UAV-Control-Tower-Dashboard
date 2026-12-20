@@ -1,0 +1,52 @@
+{
+  "raw_file": "Dataset_T-ITS_raw.csv",
+  "raw_sha256": "cae41d8cd6107f7ec1d6ea6ddcebc64b9e80574a15ee538dd2f9968821dc3421",
+  "raw_matches_known_hash": true,
+  "processed_rows": 42258,
+  "processed_columns": 21,
+  "class_counts": {
+    "Normal": 9425,
+    "De-auth DoS": 11671,
+    "Replay": 12006,
+    "Evil Twin": 5683,
+    "False Data Injection": 3473
+  },
+  "recordings": {
+    "Normal": 35,
+    "De-auth DoS": 6,
+    "Replay": 12,
+    "Evil Twin": 5,
+    "False Data Injection": 2
+  },
+  "recording_starts_set_unknown": 53,
+  "records_with_conflicting_label": 248,
+  "legacy": {
+    "old_rows": 32069,
+    "old_columns": 33,
+    "old_class_counts": {
+      "De-auth DoS": 11475,
+      "Replay": 11452,
+      "Normal": 9142
+    },
+    "raw_rows_same_classes": 33102,
+    "rows_dropped": 1033,
+    "dropped_by_class": {
+      "De-auth DoS": 196,
+      "Replay": 554,
+      "Normal": 283
+    },
+    "rule_candidates": {
+      "first copy kept, within class": 32558,
+      "first copy kept, across classes": 32310,
+      "every copy deleted, within class": 32269,
+      "every copy deleted, across classes": 31835,
+      "one copy kept per class, then every row whose content also occurs under another label deleted": 32069
+    },
+    "rule_identified": "one copy kept per class, then every row whose content also occurs under another label deleted",
+    "session_start_zero_gaps_kept": 25,
+    "missing_scenarios": [
+      "Evil Twin",
+      "False Data Injection"
+    ]
+  }
+}

@@ -1,0 +1,280 @@
+kind,scenario,column,dtype,missing,zeros_pct,unique,constant,min,median,max,unusual_pct
+network,Normal,timestamp_c,float64,0,0.0,9425,False,28105.9752,38297.54726,54392.41903,0.0
+network,Normal,frame.number,int64,0,0.0,2718,False,37.0,866.0,9248.0,7.48
+network,Normal,frame.len,int64,0,0.0,44,False,24.0,86.0,334.0,0.0
+network,Normal,frame.protocols,int64,0,41.51,5,False,0.0,2.0,4.0,0.0
+network,Normal,wlan.duration,int64,0,0.99,8,False,0.0,44.0,320.0,13.46
+network,Normal,wlan.ra,int64,0,42.67,15,False,0.0,1.0,14.0,3.45
+network,Normal,wlan.ta,int64,0,38.86,3,False,0.0,1.0,2.0,0.0
+network,Normal,wlan.da,int64,0,42.67,15,False,0.0,1.0,14.0,3.45
+network,Normal,wlan.sa,int64,0,38.86,3,False,0.0,1.0,2.0,0.0
+network,Normal,wlan.bssid,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Normal,wlan.frag,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Normal,wlan.seq,int64,0,34.72,1529,False,0.0,236.0,4069.0,5.29
+network,Normal,llc.type,int64,0,41.51,3,False,0.0,2048.0,2054.0,0.0
+network,Normal,ip.hdr_len,int64,0,42.5,2,False,0.0,20.0,20.0,0.0
+network,Normal,ip.len,int64,0,42.5,39,False,0.0,52.0,302.0,0.0
+network,Normal,ip.id,int64,0,42.54,2155,False,0.0,182.0,52899.0,13.14
+network,Normal,ip.flags,int64,0,92.85,2,False,0.0,0.0,64.0,
+network,Normal,ip.ttl,int64,0,42.5,3,False,0.0,128.0,255.0,0.0
+network,Normal,ip.proto,int64,0,42.5,3,False,0.0,17.0,17.0,0.0
+network,Normal,ip.src,int64,0,42.5,3,False,0.0,1.0,2.0,0.0
+network,Normal,ip.dst,int64,0,42.5,6,False,0.0,1.0,5.0,0.0
+network,Normal,tcp.srcport,int64,0,92.85,478,False,0.0,0.0,65500.0,
+network,Normal,tcp.dstport,int64,0,92.85,2,False,0.0,0.0,53.0,
+network,Normal,tcp.seq_raw,int64,0,92.85,483,False,0.0,0.0,4285210233.0,
+network,Normal,tcp.ack_raw,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Normal,tcp.hdr_len,int64,0,92.85,2,False,0.0,0.0,32.0,
+network,Normal,tcp.flags,int64,0,92.85,2,False,0.0,0.0,2.0,
+network,Normal,tcp.window_size,int64,0,92.85,2,False,0.0,0.0,64240.0,
+network,Normal,tcp.options,int64,0,92.85,2,False,0.0,0.0,1.0,
+network,Normal,udp.srcport,int64,0,49.66,4,False,0.0,8889.0,8889.0,0.0
+network,Normal,udp.dstport,int64,0,49.66,6,False,0.0,8889.0,8899.0,0.0
+network,Normal,udp.length,int64,0,49.66,38,False,0.0,10.0,282.0,0.0
+network,Normal,data.data,int64,0,49.77,472,False,0.0,1.0,471.0,7.87
+network,Normal,data.len,int64,0,49.77,36,False,0.0,2.0,181.0,0.0
+network,Normal,wlan.fc.type,int64,0,5.99,2,False,0.0,2.0,2.0,
+network,Normal,wlan.fc.subtype,int64,0,0.11,7,False,0.0,8.0,12.0,0.18
+network,Normal,time_since_last_packet,float64,0,0.37,7846,False,0.0,0.030415,28.844855,13.96
+physical,Normal,timestamp_p,float64,0,0.0,4290,False,28123.02875,38485.998845,54385.24152,0.0
+physical,Normal,height,int64,0,1.33,13,False,-10.0,80.0,110.0,4.34
+physical,Normal,x_speed,int64,0,60.65,11,False,-5.0,0.0,5.0,
+physical,Normal,y_speed,int64,0,84.31,7,False,-3.0,0.0,3.0,
+physical,Normal,z_speed,int64,0,94.78,7,False,-2.0,0.0,4.0,
+physical,Normal,pitch,int64,0,60.19,19,False,-11.0,0.0,8.0,7.86
+physical,Normal,roll,int64,0,70.79,14,False,-7.0,0.0,6.0,
+physical,Normal,yaw,int64,0,45.5,266,False,-179.0,0.0,179.0,0.0
+physical,Normal,temperature,int64,0,0.0,22,False,53.0,67.0,74.0,3.75
+physical,Normal,distance,int64,0,0.0,92,False,10.0,80.0,6553.0,6.13
+physical,Normal,barometer,int64,0,0.0,824,False,18909.0,21025.0,21356.0,0.0
+physical,Normal,flight_time,int64,0,0.0,94,False,2.0,38.0,95.0,0.0
+physical,Normal,battery,int64,0,0.0,75,False,20.0,61.0,100.0,0.0
+physical,Normal,mp_distance_x,int64,0,4.15,128,False,-200.0,-4.0,68.0,18.09
+physical,Normal,mp_distance_y,int64,0,3.85,89,False,-200.0,-5.0,49.0,6.13
+physical,Normal,mp_distance_z,int64,0,0.0,64,False,-200.0,82.0,122.0,10.49
+network,De-auth DoS,timestamp_c,float64,0,0.0,11671,False,22568.17554,22958.46782,27406.48949,0.0
+network,De-auth DoS,frame.number,int64,0,0.0,4106,False,35.0,2156.0,4538.0,0.0
+network,De-auth DoS,frame.len,int64,0,0.0,33,False,24.0,26.0,334.0,
+network,De-auth DoS,frame.protocols,int64,0,85.99,6,False,0.0,0.0,5.0,
+network,De-auth DoS,wlan.duration,int64,0,0.33,9,False,0.0,314.0,320.0,
+network,De-auth DoS,wlan.ra,int64,0,50.18,5,False,0.0,0.0,4.0,0.27
+network,De-auth DoS,wlan.ta,int64,0,49.34,2,False,0.0,1.0,1.0,0.0
+network,De-auth DoS,wlan.da,int64,0,50.18,5,False,0.0,0.0,4.0,0.27
+network,De-auth DoS,wlan.sa,int64,0,49.34,2,False,0.0,1.0,1.0,0.0
+network,De-auth DoS,wlan.bssid,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,De-auth DoS,wlan.frag,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,De-auth DoS,wlan.seq,int64,0,3.62,3726,False,0.0,1320.0,4095.0,0.0
+network,De-auth DoS,llc.type,int64,0,85.99,3,False,0.0,0.0,2054.0,
+network,De-auth DoS,ip.hdr_len,int64,0,86.64,2,False,0.0,0.0,20.0,
+network,De-auth DoS,ip.len,int64,0,86.64,27,False,0.0,0.0,302.0,
+network,De-auth DoS,ip.id,int64,0,86.65,1004,False,0.0,0.0,63632.0,
+network,De-auth DoS,ip.flags,int64,0,94.16,2,False,0.0,0.0,64.0,
+network,De-auth DoS,ip.ttl,int64,0,86.64,3,False,0.0,0.0,255.0,
+network,De-auth DoS,ip.proto,int64,0,86.64,3,False,0.0,0.0,17.0,
+network,De-auth DoS,ip.src,int64,0,86.64,3,False,0.0,0.0,2.0,
+network,De-auth DoS,ip.dst,int64,0,86.64,8,False,0.0,0.0,7.0,
+network,De-auth DoS,tcp.srcport,int64,0,94.16,455,False,0.0,0.0,65528.0,
+network,De-auth DoS,tcp.dstport,int64,0,94.16,2,False,0.0,0.0,53.0,
+network,De-auth DoS,tcp.seq_raw,int64,0,94.16,459,False,0.0,0.0,4277899442.0,
+network,De-auth DoS,tcp.ack_raw,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,De-auth DoS,tcp.hdr_len,int64,0,94.16,2,False,0.0,0.0,32.0,
+network,De-auth DoS,tcp.flags,int64,0,94.16,2,False,0.0,0.0,2.0,
+network,De-auth DoS,tcp.window_size,int64,0,94.16,2,False,0.0,0.0,64240.0,
+network,De-auth DoS,tcp.options,int64,0,94.16,2,False,0.0,0.0,1.0,
+network,De-auth DoS,udp.srcport,int64,0,92.49,4,False,0.0,0.0,8889.0,
+network,De-auth DoS,udp.dstport,int64,0,92.49,6,False,0.0,0.0,8899.0,
+network,De-auth DoS,udp.length,int64,0,92.49,26,False,0.0,0.0,282.0,
+network,De-auth DoS,data.data,int64,0,92.74,133,False,0.0,0.0,132.0,
+network,De-auth DoS,data.len,int64,0,92.74,24,False,0.0,0.0,179.0,
+network,De-auth DoS,wlan.fc.type,int64,0,82.43,2,False,0.0,0.0,2.0,
+network,De-auth DoS,wlan.fc.subtype,int64,0,0.25,9,False,0.0,12.0,12.0,
+network,De-auth DoS,time_since_last_packet,float64,0,0.05,6021,False,0.0,0.002788,27.72466,16.91
+physical,De-auth DoS,timestamp_p,float64,0,0.0,973,False,22615.81999,23062.13066,27674.09387,0.0
+physical,De-auth DoS,height,int64,0,0.72,13,False,-10.0,70.0,110.0,1.54
+physical,De-auth DoS,x_speed,int64,0,60.84,9,False,-4.0,0.0,4.0,
+physical,De-auth DoS,y_speed,int64,0,86.54,6,False,-2.0,0.0,3.0,
+physical,De-auth DoS,z_speed,int64,0,97.53,6,False,-1.0,0.0,4.0,
+physical,De-auth DoS,pitch,int64,0,61.36,14,False,-9.0,0.0,4.0,6.99
+physical,De-auth DoS,roll,int64,0,70.81,10,False,-5.0,0.0,4.0,
+physical,De-auth DoS,yaw,int64,0,51.59,90,False,-179.0,0.0,179.0,0.0
+physical,De-auth DoS,temperature,int64,0,0.0,14,False,55.0,66.0,68.0,4.32
+physical,De-auth DoS,distance,int64,0,0.0,33,False,10.0,80.0,113.0,3.49
+physical,De-auth DoS,barometer,int64,0,0.0,159,False,13529.0,13974.0,14446.0,0.0
+physical,De-auth DoS,flight_time,int64,0,0.0,82,False,2.0,41.0,83.0,0.0
+physical,De-auth DoS,battery,int64,0,0.0,28,False,45.0,83.0,100.0,0.0
+physical,De-auth DoS,mp_distance_x,int64,0,5.86,106,False,-200.0,-3.0,65.0,13.36
+physical,De-auth DoS,mp_distance_y,int64,0,3.91,79,False,-200.0,-7.0,49.0,10.28
+physical,De-auth DoS,mp_distance_z,int64,0,0.0,36,False,-200.0,82.0,116.0,9.97
+network,Replay,timestamp_c,float64,0,0.0,11995,False,16369.54164,27605.831169999998,45525.12553,26.82
+network,Replay,frame.number,int64,0,0.0,5198,False,77.0,2384.0,5854.0,0.0
+network,Replay,frame.len,int64,0,0.0,46,False,24.0,26.0,334.0,
+network,Replay,frame.protocols,int64,0,83.3,6,False,0.0,0.0,5.0,
+network,Replay,wlan.duration,int64,0,0.29,11,False,0.0,314.0,320.0,0.0
+network,Replay,wlan.ra,int64,0,38.44,7,False,0.0,1.0,6.0,0.97
+network,Replay,wlan.ta,int64,0,42.5,3,False,0.0,1.0,2.0,0.0
+network,Replay,wlan.da,int64,0,38.44,7,False,0.0,1.0,6.0,0.97
+network,Replay,wlan.sa,int64,0,42.5,3,False,0.0,1.0,2.0,0.0
+network,Replay,wlan.bssid,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Replay,wlan.frag,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Replay,wlan.seq,int64,0,21.65,3819,False,0.0,771.0,4095.0,0.0
+network,Replay,llc.type,int64,0,83.3,3,False,0.0,0.0,2054.0,
+network,Replay,ip.hdr_len,int64,0,83.62,2,False,0.0,0.0,20.0,
+network,Replay,ip.len,int64,0,83.62,39,False,0.0,0.0,302.0,
+network,Replay,ip.id,int64,0,83.62,1140,False,0.0,0.0,65517.0,
+network,Replay,ip.flags,int64,0,93.13,2,False,0.0,0.0,64.0,
+network,Replay,ip.ttl,int64,0,83.62,4,False,0.0,0.0,255.0,
+network,Replay,ip.proto,int64,0,83.62,3,False,0.0,0.0,17.0,
+network,Replay,ip.src,int64,0,83.62,4,False,0.0,0.0,3.0,
+network,Replay,ip.dst,int64,0,83.62,8,False,0.0,0.0,7.0,
+network,Replay,tcp.srcport,int64,0,93.19,470,False,0.0,0.0,65516.0,
+network,Replay,tcp.dstport,int64,0,93.19,2,False,0.0,0.0,53.0,
+network,Replay,tcp.seq_raw,int64,0,93.19,478,False,0.0,0.0,4280371330.0,
+network,Replay,tcp.ack_raw,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Replay,tcp.hdr_len,int64,0,93.19,2,False,0.0,0.0,32.0,
+network,Replay,tcp.flags,int64,0,93.19,2,False,0.0,0.0,2.0,
+network,Replay,tcp.window_size,int64,0,93.19,2,False,0.0,0.0,64240.0,
+network,Replay,tcp.options,int64,0,93.19,2,False,0.0,0.0,1.0,
+network,Replay,udp.srcport,int64,0,90.43,4,False,0.0,0.0,8889.0,
+network,Replay,udp.dstport,int64,0,90.43,6,False,0.0,0.0,8899.0,
+network,Replay,udp.length,int64,0,90.43,38,False,0.0,0.0,282.0,
+network,Replay,data.data,int64,0,90.5,145,False,0.0,0.0,144.0,
+network,Replay,data.len,int64,0,90.5,36,False,0.0,0.0,182.0,
+network,Replay,wlan.fc.type,int64,0,61.56,2,False,0.0,0.0,2.0,0.0
+network,Replay,wlan.fc.subtype,int64,0,0.16,9,False,0.0,12.0,12.0,
+network,Replay,time_since_last_packet,float64,0,0.09,7005,False,0.0,0.00325,17.089158,18.57
+physical,Replay,timestamp_p,float64,0,0.0,973,False,16385.31522,16970.57854,45518.30896,0.0
+physical,Replay,height,int64,0,0.51,14,False,-10.0,70.0,120.0,3.7
+physical,Replay,x_speed,int64,0,66.6,12,False,-10.0,0.0,4.0,
+physical,Replay,y_speed,int64,0,72.97,18,False,-9.0,0.0,10.0,
+physical,Replay,z_speed,int64,0,93.53,11,False,-2.0,0.0,31.0,
+physical,Replay,pitch,int64,0,63.72,18,False,-42.0,0.0,32.0,10.17
+physical,Replay,roll,int64,0,57.55,21,False,-75.0,0.0,168.0,12.02
+physical,Replay,yaw,int64,0,56.53,87,False,-171.0,0.0,178.0,0.41
+physical,Replay,temperature,int64,0,0.0,11,False,60.0,67.0,70.0,0.21
+physical,Replay,distance,int64,0,0.0,54,False,10.0,81.0,489.0,9.87
+physical,Replay,barometer,int64,0,0.0,211,False,13997.0,19094.0,19202.0,22.1
+physical,Replay,flight_time,int64,0,0.0,77,False,2.0,35.0,78.0,0.0
+physical,Replay,battery,int64,0,0.0,34,False,36.0,67.0,93.0,0.0
+physical,Replay,mp_distance_x,int64,0,3.29,100,False,-200.0,-3.0,70.0,19.01
+physical,Replay,mp_distance_y,int64,0,1.34,80,False,-200.0,-5.0,55.0,8.74
+physical,Replay,mp_distance_z,int64,0,0.0,38,False,-200.0,82.0,118.0,11.72
+network,Evil Twin,timestamp_c,int64,0,0.0,519,False,1683996559.0,1684000092.0,1684019108.0,0.0
+network,Evil Twin,frame.number,int64,0,0.0,5155,False,2.0,8611.0,48841.0,7.64
+network,Evil Twin,frame.len,int64,0,0.0,22,False,69.0,297.0,1569.0,6.28
+network,Evil Twin,wlan.ta,int64,0,73.73,3,False,0.0,0.0,2.0,0.0
+network,Evil Twin,wlan.sa,int64,0,2.43,3,False,0.0,1.0,2.0,
+network,Evil Twin,wlan.ra,int64,0,2.96,2,False,0.0,1.0,1.0,
+network,Evil Twin,wlan.da,int64,0,97.04,2,False,0.0,0.0,1.0,
+network,Evil Twin,wlan.bssid,int64,0,76.14,3,False,0.0,0.0,2.0,
+network,Evil Twin,wlan.duration,int64,0,0.04,5,False,0.0,44.0,320.0,
+network,Evil Twin,wlan.frag,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,wlan.seq,int64,0,0.02,1535,False,0.0,643.0,4095.0,0.19
+network,Evil Twin,wlan.fc.type,int64,0,0.04,2,False,0.0,2.0,2.0,
+network,Evil Twin,wlan.fc.subtype,int64,0,0.0,3,False,4.0,8.0,8.0,
+network,Evil Twin,wlan.flags,int64,0,0.05,5,False,0.0,65.0,74.0,
+network,Evil Twin,wlan.fcs,int64,0,0.0,5471,False,638398.0,2142014104.0,4294753320.0,0.0
+network,Evil Twin,wlan.fcs.status,int64,0,0.0,1,True,2.0,2.0,2.0,
+network,Evil Twin,wlan.qos,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,wlan.qos.priority,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,wlan.qos.ack,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,wlan.ccmp.extiv,int64,0,0.05,2419,False,0.0,811.0,5022.0,17.19
+network,Evil Twin,wlan.wep.key,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,data.len,int64,0,0.05,20,False,0.0,218.0,229.0,6.28
+network,Evil Twin,radiotap.hdr_length,int64,0,0.0,1,True,41.0,41.0,41.0,
+network,Evil Twin,radiotap.antenna_signal,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,radiotap.signal_quality,int64,0,0.0,1,True,1.0,1.0,1.0,
+network,Evil Twin,radiotap.channel.flags.ofdm,int64,0,0.56,2,False,0.0,1.0,1.0,
+network,Evil Twin,radiotap.channel.flags.cck,int64,0,99.44,2,False,0.0,0.0,1.0,
+network,Evil Twin,wlan_radio.datarate,int64,0,0.0,8,False,1.0,54.0,54.0,
+network,Evil Twin,wlan_radio.channel,int64,0,0.0,1,True,6.0,6.0,6.0,
+network,Evil Twin,wlan_radio.frequency,int64,0,0.0,1,True,2437.0,2437.0,2437.0,
+network,Evil Twin,wlan_radio.signal_strength (dbm),int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,wlan_radio.Noise level (dbm),int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,wlan_radio.SNR (db),int64,0,100.0,1,True,0.0,0.0,0.0,
+network,Evil Twin,wlan_radio.preamble,int64,0,0.0,2,False,20.0,20.0,192.0,
+physical,Evil Twin,timestamp_p,int64,0,0.0,530,False,1683978560.0,1683982109.0,1684001104.0,0.0
+physical,Evil Twin,mid,int64,0,0.0,1,True,-1.0,-1.0,-1.0,
+physical,Evil Twin,x,int64,0,0.0,1,True,-100.0,-100.0,-100.0,
+physical,Evil Twin,y,int64,0,0.0,1,True,-100.0,-100.0,-100.0,
+physical,Evil Twin,z,int64,0,0.0,1,True,-100.0,-100.0,-100.0,
+physical,Evil Twin,pitch,int64,0,75.28,26,False,-31.0,0.0,67.0,
+physical,Evil Twin,roll,int64,0,79.79,30,False,-169.0,0.0,175.0,
+physical,Evil Twin,yaw,int64,0,7.73,300,False,-179.0,0.0,178.0,0.0
+physical,Evil Twin,vgx,int64,0,72.87,10,False,-3.0,0.0,6.0,
+physical,Evil Twin,vgy,int64,0,75.04,19,False,-22.0,0.0,3.0,
+physical,Evil Twin,vgz,int64,0,96.51,22,False,-50.0,0.0,4.0,
+physical,Evil Twin,templ,int64,0,0.0,14,False,54.0,62.0,67.0,0.0
+physical,Evil Twin,temph,int64,0,0.0,14,False,57.0,65.0,70.0,0.0
+physical,Evil Twin,tof,int64,0,0.0,99,False,53.0,159.0,305.0,8.75
+physical,Evil Twin,h,int64,0,1.19,25,False,-130.0,140.0,160.0,6.12
+physical,Evil Twin,bat,int64,0,0.0,46,False,33.0,62.0,100.0,0.0
+physical,Evil Twin,baro,float64,0,0.0,367,False,282.54,286.34,295.7,0.0
+physical,Evil Twin,time,int64,0,0.0,217,False,3.0,68.0,372.0,17.45
+physical,Evil Twin,agx,int64,0,6.45,109,False,-4783.0,0.0,149.0,3.82
+physical,Evil Twin,agy,int64,0,7.75,97,False,-4510.0,-3.0,1084.0,3.96
+physical,Evil Twin,agz,int64,0,0.0,163,False,-1107.0,-999.0,4929.0,6.19
+network,False Data Injection,timestamp_c,int64,0,0.0,130,False,1693963539.0,1693963586.0,1694818314.0,0.0
+network,False Data Injection,frame.number,int64,0,0.0,2959,False,1.0,2258.0,4654.0,0.0
+network,False Data Injection,frame.len,int64,0,0.0,33,False,60.0,62.0,370.0,15.12
+network,False Data Injection,wlan.ta,int64,0,68.67,3,False,0.0,0.0,2.0,0.0
+network,False Data Injection,wlan.sa,int64,0,68.67,3,False,0.0,0.0,2.0,0.0
+network,False Data Injection,wlan.ra,int64,0,28.94,42,False,0.0,8.0,41.0,17.79
+network,False Data Injection,wlan.da,int64,0,28.94,42,False,0.0,8.0,41.0,17.79
+network,False Data Injection,wlan.bssid,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,False Data Injection,wlan.duration,int64,0,16.87,9,False,0.0,60.0,614.0,23.52
+network,False Data Injection,wlan.frag,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,False Data Injection,wlan.seq,int64,0,43.51,1627,False,0.0,162.0,3948.0,0.0
+network,False Data Injection,wlan.fc.type,int64,0,20.36,2,False,0.0,2.0,2.0,
+network,False Data Injection,wlan.fc.subtype,int64,0,0.06,8,False,0.0,8.0,12.0,0.09
+network,False Data Injection,wlan.flags,int64,0,18.69,9,False,0.0,1.0,42.0,1.07
+network,False Data Injection,wlan.fcs,int64,0,0.0,1947,False,3062889.0,2671372690.0,4293935941.0,2.91
+network,False Data Injection,wlan.fcs.status,int64,0,0.0,1,True,2.0,2.0,2.0,
+network,False Data Injection,wlan.qos,int64,0,99.97,2,False,0.0,0.0,6.0,
+network,False Data Injection,wlan.qos.priority,int64,0,99.97,2,False,0.0,0.0,6.0,
+network,False Data Injection,wlan.qos.ack,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,False Data Injection,wlan.ccmp.extiv,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,False Data Injection,wlan.wep.key,int64,0,100.0,1,True,0.0,0.0,0.0,
+network,False Data Injection,data.len,int64,0,75.96,24,False,0.0,0.0,177.0,
+network,False Data Injection,radiotap.hdr_length,int64,0,0.0,1,True,32.0,32.0,32.0,
+network,False Data Injection,radiotap.antenna_signal,int64,0,0.0,45,False,-90.0,-30.0,-2.0,14.14
+network,False Data Injection,radiotap.signal_quality,int64,0,0.0,26,False,21.0,72.0,100.0,0.0
+network,False Data Injection,radiotap.channel.flags.ofdm,int64,0,20.73,2,False,0.0,1.0,1.0,
+network,False Data Injection,radiotap.channel.flags.cck,int64,0,79.27,2,False,0.0,0.0,1.0,
+network,False Data Injection,wlan_radio.datarate,int64,0,0.0,9,False,1.0,6.0,54.0,5.01
+network,False Data Injection,wlan_radio.channel,int64,0,0.0,1,True,2.0,2.0,2.0,
+network,False Data Injection,wlan_radio.frequency,int64,0,0.0,1,True,2417.0,2417.0,2417.0,
+network,False Data Injection,wlan_radio.signal_strength (dbm),int64,0,0.0,45,False,-90.0,-30.0,-2.0,14.14
+network,False Data Injection,wlan_radio.Noise level (dbm),int64,0,100.0,1,True,0.0,0.0,0.0,
+network,False Data Injection,wlan_radio.SNR (db),int64,0,100.0,1,True,0.0,0.0,0.0,
+network,False Data Injection,wlan_radio.preamble,int64,0,0.0,2,False,20.0,20.0,192.0,
+physical,False Data Injection,mid,int64,0,0.0,1,True,12.0,12.0,12.0,
+physical,False Data Injection,x,int64,0,0.0,105,False,-126.0,21.0,134.0,0.87
+physical,False Data Injection,y,int64,0,0.12,135,False,-107.0,22.0,127.0,0.0
+physical,False Data Injection,z,int64,0,0.0,29,False,79.0,102.0,113.0,1.98
+physical,False Data Injection,mpitch,int64,0,66.79,9,False,-5.0,0.0,4.0,19.21
+physical,False Data Injection,mroll,int64,0,0.0,23,False,-171.0,34.0,176.0,0.0
+physical,False Data Injection,myaw,int64,0,0.0,11,False,-179.0,178.0,180.0,0.0
+physical,False Data Injection,pitch,int64,0,83.64,5,False,-2.0,0.0,2.0,
+physical,False Data Injection,roll,int64,0,73.85,6,False,-3.0,0.0,2.0,
+physical,False Data Injection,yaw,int64,0,26.77,11,False,-100.0,15.0,138.0,10.78
+physical,False Data Injection,vgx,int64,0,98.88,3,False,-1.0,0.0,1.0,
+physical,False Data Injection,vgy,int64,0,97.89,3,False,-1.0,0.0,1.0,
+physical,False Data Injection,vgz,int64,0,98.39,3,False,-1.0,0.0,1.0,
+physical,False Data Injection,templ,int64,0,0.0,20,False,62.0,74.0,82.0,0.0
+physical,False Data Injection,temph,int64,0,0.0,20,False,64.0,76.0,84.0,0.0
+physical,False Data Injection,tof,int64,0,0.0,21,False,72.0,100.0,108.0,1.12
+physical,False Data Injection,h,int64,0,0.0,7,False,30.0,80.0,90.0,0.0
+physical,False Data Injection,bat,int64,0,0.0,74,False,11.0,60.0,100.0,14.99
+physical,False Data Injection,baro,float64,0,0.0,245,False,225.52,244.15,321.95,0.0
+physical,False Data Injection,flight_time,int64,0,0.0,234,False,3.0,80.0,279.0,0.0
+physical,False Data Injection,agx,int64,0,4.83,99,False,-58.0,2.0,74.0,1.86
+physical,False Data Injection,agy,int64,0,4.71,75,False,-34.0,7.0,55.0,2.35
+physical,False Data Injection,agz,int64,0,0.0,181,False,-1179.0,-1004.0,-859.0,4.71
+physical,False Data Injection,est_x,float64,0,0.0,806,False,-183.7790055,27.0936323,115.5172414,0.25
+physical,False Data Injection,est_y,float64,0,0.0,807,False,-156.0662983,21.68840718,185.2375691,0.25
+physical,False Data Injection,cntl_x,float64,0,0.0,807,False,-43.75018601,20.45685618,62.78322581,0.0
+physical,False Data Injection,cntl_y,float64,0,0.0,807,False,-68.80180056,24.65253285,75.30991352,0.0
+physical,False Data Injection,residual1,float64,0,0.0,806,False,-176.2758621,-11.36756666,233.8802521,7.06
+physical,False Data Injection,residual2,float64,0,0.0,806,False,-155.9777791,-10.82989685,165.5491372,0.99
+physical,False Data Injection,residual3,float64,0,0.0,806,False,-132.7741935,-0.239502199,147.7419355,21.31
+physical,False Data Injection,residual4,float64,0,0.0,806,False,-112.7526882,-0.675006566,133.827957,26.02

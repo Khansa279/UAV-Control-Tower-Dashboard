@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 44" width="230" height="44">
+<g fill="none" stroke="#2BB3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 13h22l-3.5 10h-15z" fill="#2BB3B8"/><path d="M14.5 23l-3 18M23.5 23l3 18M8 41h22M19 13V6"/>
+<path d="M12.500 7a7 7 0 0 1 2.500-4.500M25.500 7a7 7 0 0 0-2.500-4.500"/></g>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="42" y="22" font-size="19" font-weight="700" fill="#E6EDF5">The Control Tower</text>
+<text x="42" y="39" font-size="13" fill="#A3B4C6">UAV network dashboard</text></g></svg>
