@@ -1,4 +1,4 @@
-"""Checks for preprocessing, calculations, insights and the four pages.   Run: python -m pytest
+"""Checks for preprocessing, calculations, insights and the five pages.   Run: python -m pytest
 
 Expected values are recalculated here directly from the raw CSV lines, without using src.analysis,
 so a mistake in the dashboard code cannot hide itself.
@@ -244,7 +244,7 @@ def test_disconnect_chart_matches_raw(raw, df):
 
 
 # ------------------------------------------------------------------ pages
-PAGES = ["overview", "network_analysis", "monitoring_indicators", "business_insights"]
+PAGES = ["overview", "network_analysis", "physical_behaviour", "monitoring_indicators", "business_insights"]
 
 
 def open_page(name):
@@ -289,7 +289,7 @@ def test_ranking_filter():
 
 def test_business_page_tells_the_story():
     text = content(open_page("business_insights"))
-    for part in ("Only some Replay attacks look like DoS", "28.9 ms", "162 µs", "not certified risk ratings", insights.TAKEAWAY):
+    for part in ("Only some Replay attacks look like DoS", "28.9 ms", "162 µs", insights.TAKEAWAY):
         assert part in text
     assert "Limits of" not in text
 

@@ -52,4 +52,4 @@ key = st.selectbox("Network indicator", keys, index=keys.index("airtime"), forma
 ind = an.BY_KEY[key]
 ui.chart_card("explore_grid", ind.label, ind.why + " Each row adds up to 100%. Brighter means a larger share.",
               viz.mix_grid(an.mix_table(df, ind, an.SCENARIOS), ind), insights.mix_finding(df, key, "De-auth DoS"),
-              ui.CONTEXT_NOTE if ind.all_setups else "Not measured for Evil Twin and False Data Injection.")
+              "" if ind.all_setups else "Not measured for Evil Twin and False Data Injection.")

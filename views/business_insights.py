@@ -36,9 +36,9 @@ ui.section("What to watch")
 with ui.card("priorities", "Recommended monitoring priorities",
              "Each tile shows the average difference score and in how many of the 18 DoS and Replay recordings the indicator was unusual. High: average difference score of at least 50% and unusual in at least half of them. "
              "Moderate: one of the two. Low: neither.",
-             "High means watch first, not more dangerous. The thresholds are ours, not certified risk ratings."):
+             ""):
     ui.priority_summary(rank)
 
 ui.section("What management should consider")
-ui.text_cards(insights.recommendations(df), 5)
+ui.text_cards(insights.recommendations(df) + [insights.physical_recommendation_card(ui.flights())], 3)
 ui.takeaway(insights.TAKEAWAY)

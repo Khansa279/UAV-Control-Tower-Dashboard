@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from src import analysis as an
+from src import physical as ph
 from src.preprocessing import PROCESSED_PATH, DataError
 from src.visualizations import ACCENT, BG, LINE, MUTED, PANEL, TEXT
 
@@ -24,9 +25,10 @@ CSS = f"""<style>
 .grid, .tw, .pr, .take, .notice {{ margin-bottom: 1rem !important; }}
 .grid {{ display: grid; gap: 16px; }}
 .g4 {{ grid-template-columns: repeat(4, minmax(0, 1fr)); }}
+.g3 {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
 .g5 {{ grid-template-columns: repeat(5, minmax(0, 1fr)); }}
-@media (max-width: 1100px) {{ .g4, .g5 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
-@media (max-width: 560px) {{ .g4, .g5 {{ grid-template-columns: 1fr; }} .block-container {{ padding: 3rem 1rem 2rem; }} }}
+@media (max-width: 1100px) {{ .g3, .g4, .g5 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+@media (max-width: 560px) {{ .g3, .g4, .g5 {{ grid-template-columns: 1fr; }} .block-container {{ padding: 3rem 1rem 2rem; }} }}
 .c {{ background: {PANEL}; border-radius: 12px; padding: 16px 18px; color: {TEXT}; line-height: 1.45; }}
 .kl {{ color: {MUTED}; font-size: 1rem; display: flex; align-items: center; gap: 8px; }}
 .kv {{ font-size: 2.15rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }}
@@ -89,6 +91,37 @@ def data() -> pd.DataFrame:
     st.stop()
 
 
+@st.cache_data(show_spinner="Loading UAV flight data…")
+def _load_flights(mtime: float) -> pd.DataFrame:
+    return ph.flight_summary(ph.load_physical())
+
+
+@st.cache_data(show_spinner="Loading UAV flight data…")
+def _load_readings(mtime: float) -> pd.DataFrame:
+    return ph.load_physical()
+
+
+def physical() -> pd.DataFrame:
+    """Every recorded physical reading (flights() holds one row per flight)."""
+    flights()  # creates the file on first use and shows any error
+    return _load_readings(ph.PHYSICAL_PATH.stat().st_mtime)
+
+
+def flights() -> pd.DataFrame:
+    """One row per flight (physical data), or a readable message and a stopped page."""
+    data()  # the physical report compares with the network data, so that must exist first
+    try:
+        if not ph.PHYSICAL_PATH.exists():
+            with st.spinner("Preparing the flight data for first use…"):
+                ph.run()
+        return _load_flights(ph.PHYSICAL_PATH.stat().st_mtime)
+    except DataError as e:
+        st.error(f"**The dashboard cannot show results.** {e}", icon=":material/error:")
+    except OSError as e:
+        st.error(f"**The data files could not be read or written.** {e}", icon=":material/error:")
+    st.stop()
+
+
 @st.cache_data(show_spinner="Comparing recordings…")
 def _rank(mtime: float, _df: pd.DataFrame) -> pd.DataFrame:
     return an.rank_indicators(_df)
@@ -144,7 +177,7 @@ class _Card:
             html(f'<p class="cs">{escape(subtitle)}</p>')
 
     def __exit__(self, *exc):
-        if exc[0] is None:
+        if exc[0] is None and self.args[2]:
             html(f'<p class="cf">{escape(self.args[2])}</p>')
         return self.box.__exit__(*exc)
 

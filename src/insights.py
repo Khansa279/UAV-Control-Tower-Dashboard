@@ -8,6 +8,7 @@ from __future__ import annotations
 import pandas as pd
 
 from src import analysis as an
+from src import physical as ph
 from src.analysis import ATTACKS, BY_KEY, DIRECT, NORMAL, REPLAY_FLOOD, REPLAY_QUIET
 
 MIN_POINTS = 10.0   # smallest change in a percentage worth reporting (percentage points)
@@ -139,3 +140,84 @@ def recommendations(df: pd.DataFrame) -> list[tuple[str, str]]:
                     f"DoS and {REPLAY_FLOOD} look alike: {pct(dos.disconnect_pct)} and {pct(flood.disconnect_pct)} disconnect commands."))
     out.append(("Establish a normal baseline", "Unusual traffic can only be judged against your own normal flights."))
     return out
+
+
+# --------------------------------------------------------------------------- page 5 (physical behaviour)
+def _beyond(mv: pd.DataFrame, column: str) -> tuple[list[str], list[str]]:
+    """(attacks with flights beyond the normal range, attacks without), for the directly comparable attacks."""
+    m = mv.set_index("scenario")
+    attacks = [s for s in ph.DIRECT if s != NORMAL]
+    return [s for s in attacks if m.loc[s, column]], [s for s in attacks if not m.loc[s, column]]
+
+
+def speed_finding(fs: pd.DataFrame) -> str:
+    mv, lim = ph.sudden_movement(fs), ph.normal_limits(fs)
+    hit, calm = _beyond(mv, "fast")
+    if not hit:
+        return "No attack flight moved faster than the fastest normal flight."
+    m = mv.set_index("scenario")
+    parts = " and ".join(f"{m.loc[s, 'fast']} of {m.loc[s, 'flights']} {s} flights" for s in hit)
+    peak = fs[fs.scenario.isin(hit)].peak_speed.max()
+    text = f"{parts} moved faster than any normal flight (up to {peak:.0f}, against {lim['peak_speed']:.0f})."
+    return text + (f" {' and '.join(calm)} stayed in the normal range." if calm else "")
+
+
+def tilt_finding(fs: pd.DataFrame) -> str:
+    mv, lim = ph.sudden_movement(fs), ph.normal_limits(fs)
+    hit, _ = _beyond(mv, "tilted")
+    if not hit:
+        return "No attack flight tilted more than the most tilted normal flight."
+    m = mv.set_index("scenario")
+    parts = " and ".join(f"{m.loc[s, 'tilted']} of {m.loc[s, 'flights']} {s} flights" for s in hit)
+    peak = fs[fs.scenario.isin(hit)].peak_tilt.max()
+    text = f"{parts} tilted more than any normal flight (up to {peak:.0f}°, against {lim['peak_tilt']:.0f}°)."
+    context = [s for s in ph.CONTEXT if m.loc[s, "tilted"]]
+    return text + (f" {' and '.join(context)} did once too, with other equipment." if context else "")
+
+
+def timeline_finding(r: pd.DataFrame, scenario: str, flight: int, limit: float) -> str:
+    """What the selected flight's recorded readings show, in one sentence."""
+    n, above = len(r), r[r.above]
+    if above.empty:
+        return f"{scenario} flight {flight}: none of its {n} readings went above the normal maximum speed ({limit:.0f})."
+    return (f"{scenario} flight {flight}: {len(above)} of {n} readings ({len(above) / n:.0%}) went above the normal maximum "
+            f"speed ({limit:.0f}), from {above.elapsed_s.iloc[0]:.0f} s until {above.elapsed_s.iloc[-1]:.0f} s of {r.elapsed_s.iloc[-1]:.0f} s.")
+
+
+def burst_finding(b: pd.DataFrame) -> str:
+    """When readings above the normal maximum occur, across all flights that have any."""
+    if b.empty:
+        return "No flight had readings above the normal maximum speed."
+    names = " and ".join(b.scenario.unique())
+    stretch = ("in one stretch" if (b.stretches == 1).all() else "in short stretches")
+    return (f"In {len(b)} {names} flights, {b.share.min():.0%} to {b.share.max():.0%} of readings went above the normal maximum, "
+            f"{stretch} that began {b.starts_at.min():.0%} to {b.starts_at.max():.0%} of the way through the flight.")
+
+
+def physical_cards(fs: pd.DataFrame, b: pd.DataFrame) -> list[tuple[str, str]]:
+    """(title, one short reason) for what the flights showed. Each card states only what the data shows."""
+    m = ph.sudden_movement(fs).set_index("scenario")
+    out = []
+    for s in ph.DIRECT[1:]:
+        r = m.loc[s]
+        out.append((f"{s}: sudden movements" if r.either else f"{s}: flights looked normal",
+                    f"{r.either} of {r.flights} flights went beyond the normal range in speed or tilt." if r.either
+                    else f"All {r.flights} flights stayed within the normal range for speed and tilt."))
+    out.append(("When it happens", burst_finding(b) if not b.empty else "No flight went above the normal maximum speed."))
+    hit = [s for s in ph.CONTEXT if m.loc[s, "either"]]
+    out.append(("Evil Twin and FDI: not judged",
+                "Other equipment, no normal flights of their own."
+                + (f" {hit[0]} had one flight that tilted sharply." if hit else "")))
+    return out
+
+
+def physical_recommendation_card(fs: pd.DataFrame) -> tuple[str, str]:
+    """Recommendation card for the Business Insights page, supported by the flight comparison."""
+    m = ph.sudden_movement(fs).set_index("scenario")
+    hit = [s for s in ph.DIRECT[1:] if m.loc[s, "either"]]
+    calm = [s for s in ph.DIRECT[1:] if not m.loc[s, "either"]]
+    if not hit:
+        return ("Flight measurements did not separate attacks", "No attack flight went beyond the normal range in speed or tilt.")
+    parts = [f"{m.loc[x, 'either']} of {m.loc[x, 'flights']} {x} flights" for x in (hit[0], *calm[:1])]
+    return ("Watch flight speed and tilt", f"Unusual speed or tilt: {', '.join(parts)}.")
+

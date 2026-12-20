@@ -31,5 +31,3 @@ with right:
                   f"Same difference score, shown for each attack. {ui.CONTEXT_NOTE} n/a: not measured.",
                   viz.score_grid(m, HEIGHT + viz.LEGEND_HEIGHT), insights.matrix_finding(m),
                   f"Replay with Flood: {split['flood']} recordings full of disconnect commands. Quiet Replay: {split['quiet']} with almost none.")
-
-st.caption(ui.CONTEXT_NOTE.replace("*", r"\*", 1) + " A high score shows a difference. It is not proof of attack detection.")

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 from src import analysis as an
 from src.analysis import BY_KEY, NORMAL, REPLAY_FLOOD, REPLAY_QUIET, Indicator
@@ -163,3 +164,100 @@ def disconnect_bars(d: pd.DataFrame) -> go.Figure:
     names_on_y(style(fig, 330))
     fig.update_traces(textfont=dict(size=20))
     return fig.update_xaxes(title_text="Disconnect commands (% of packets)", range=[0, 100], tickvals=[0, 25, 50, 75, 100])
+
+
+# --------------------------------------------------------------------------- page 5
+def flight_dots(fs: pd.DataFrame, column: str, scenarios: list[str], limit: float | None = None, unit: str = "",
+                xtitle: str = "", log: bool = False, ticks: list | None = None, xrange: list | None = None,
+                rows: int | None = None) -> go.Figure:
+    """One dot per flight, one row per scenario. The white line is the highest value in any normal flight."""
+    n = len(scenarios)
+    fig = go.Figure()
+    for i, s in enumerate(scenarios):
+        d = fs[fs.scenario.eq(s)].dropna(subset=[column]).sort_values(column)
+        slot = d.groupby(column).cumcount()   # flights with the same value are spread out instead of hidden behind each other
+        fig.add_trace(go.Scatter(
+            x=d[column], y=i + (slot % 6 - 2.5) * .11, mode="markers",
+            marker=dict(size=12, color=COLORS[s], opacity=.9, line=dict(color=PANEL, width=1)),
+            customdata=list(zip([s] * len(d), d.flight)),
+            hovertemplate=f"%{{customdata[0]}}, flight %{{customdata[1]}}<br>%{{x:,.1f}}{unit}<extra></extra>"))
+    if limit is not None:
+        fig.add_trace(go.Scatter(x=[limit, limit], y=[-.5, n - .5], mode="lines", line=dict(color=TEXT, width=3),
+                                 hovertemplate=f"Highest in any normal flight: {limit:,.1f}{unit}<extra></extra>"))
+    style(fig, 70 + 56 * (rows or n))
+    names = [f"{s}{' *' if s in an.CONTEXT else ''}<br>{int(fs.scenario.eq(s).sum())} flights" for s in scenarios]
+    fig.update_yaxes(tickmode="array", tickvals=list(range(n)), ticktext=names, range=[n - .5, -.5],
+                     showgrid=False, tickfont=dict(color=TEXT, size=14))
+    fig.update_xaxes(title_text=xtitle, type="log" if log else "linear", range=xrange)
+    if ticks:
+        fig.update_xaxes(tickvals=ticks, ticktext=[f"{t:g}" for t in ticks])
+    return fig
+
+
+ALERT = "#FF5A4F"   # readings above the normal maximum speed
+
+
+def flight_timeline(panels: list[dict], limit: float, frame_ms: int = 80) -> go.Figure:
+    """Animated speed timeline. Each panel is {"label", "color", "r"}, with r = ph.flight_readings(...).
+
+    One animation frame per recorded reading, in recorded order. Nothing is smoothed or estimated.
+    Panels play side by side at the same pace (one reading per frame); a shorter flight stops on its last reading.
+    """
+    n = len(panels)
+    steps = max(len(p["r"]) for p in panels)
+    xmax = max(p["r"].elapsed_s.max() for p in panels)
+    ymax = max(limit * 1.4, max(p["r"].speed.max() for p in panels) * 1.1)
+    fig = make_subplots(rows=n, cols=1, shared_xaxes=True, vertical_spacing=.2 if n > 1 else 0)
+    for i, p in enumerate(panels, 1):
+        r, c = p["r"], p["color"]
+        fig.add_trace(go.Scatter(x=r.elapsed_s, y=r.speed, mode="lines", line=dict(color=LINE, width=2), hoverinfo="skip"), row=i, col=1)
+        fig.add_trace(go.Scatter(x=r.elapsed_s[:1], y=r.speed[:1], mode="lines", line=dict(color=c, width=3), hoverinfo="skip"), row=i, col=1)
+        fig.add_trace(go.Scatter(x=[], y=[], mode="markers", hoverinfo="skip",
+                                 marker=dict(symbol="diamond", size=11, color=ALERT, line=dict(color=PANEL, width=1))), row=i, col=1)
+        fig.add_trace(go.Scatter(x=r.elapsed_s[:1], y=r.speed[:1], mode="markers", hoverinfo="skip",
+                                 marker=dict(size=16, color=c, line=dict(color=TEXT, width=2))), row=i, col=1)
+        fig.add_trace(go.Scatter(x=[0, xmax], y=[limit, limit], mode="lines", line=dict(color=TEXT, width=3),
+                                 hovertemplate=f"Highest speed in any normal flight: {limit:,.1f}<extra></extra>"), row=i, col=1)
+    style(fig, 150 + 190 * n)
+    fig.update_xaxes(range=[0, xmax * 1.02])
+    fig.update_xaxes(title_text="Seconds since the start of the flight", row=n, col=1)
+    fig.update_yaxes(range=[-ymax * .05, ymax], title_text="Speed", ticksuffix="")
+    domains = [fig.layout["yaxis" + ("" if i == 1 else str(i))].domain for i in range(1, n + 1)]
+
+    def notes(k: int) -> list[dict]:
+        out = []
+        for p, dom in zip(panels, domains):
+            r = p["r"]; j = min(k, len(r) - 1); v = r.speed.iloc[j]
+            flag = f"   <span style='color:{ALERT}'>▲ above the normal maximum</span>" if r.above.iloc[j] else ""
+            out.append(dict(xref="paper", yref="paper", x=0, y=dom[1] + .03, xanchor="left", yanchor="bottom", showarrow=False,
+                            align="left", font=dict(size=15, color=TEXT),
+                            text=f"<b>{p['label']}</b>   Speed now <b>{v:.1f}</b>   Reading {j + 1} of {len(r)}{flag}"))
+        return out
+
+    def frame(k: int) -> go.Frame:
+        data, idx = [], []
+        for i, p in enumerate(panels):
+            r = p["r"]; j = min(k, len(r) - 1); seen = r.iloc[: j + 1]; hot = seen[seen.above]
+            data += [go.Scatter(x=seen.elapsed_s, y=seen.speed), go.Scatter(x=hot.elapsed_s, y=hot.speed),
+                     go.Scatter(x=seen.elapsed_s.iloc[-1:], y=seen.speed.iloc[-1:])]
+            idx += [5 * i + 1, 5 * i + 2, 5 * i + 3]
+        return go.Frame(data=data, traces=idx, name=str(k), layout=dict(annotations=notes(k)))
+
+    fig.frames = [frame(k) for k in range(steps)]
+    fig.update_layout(annotations=notes(0), margin=dict(l=4, r=12, t=44, b=110))
+    play = dict(frame=dict(duration=frame_ms, redraw=True), transition=dict(duration=0), fromcurrent=True, mode="immediate")
+    button = dict(type="buttons", direction="left", x=0, y=0, xanchor="left", yanchor="top", pad=dict(t=62), showactive=False,
+                  bgcolor=PANEL, bordercolor=LINE, font=dict(color=TEXT, size=14))
+    fig.update_layout(
+        updatemenus=[dict(button, buttons=[
+            dict(label="▶ Play", method="animate", args=[None, play]),
+            dict(label="❚❚ Pause", method="animate", args=[[None], dict(frame=dict(duration=0, redraw=True), mode="immediate", transition=dict(duration=0))]),
+            dict(label="↻ Replay", method="animate", args=[None, dict(play, fromcurrent=False)])])],
+        sliders=[dict(x=.33, len=.67, y=0, yanchor="top", pad=dict(t=50, b=0, l=0, r=0), bgcolor=LINE, activebgcolor=ACCENT,
+                      bordercolor=LINE, tickcolor="rgba(0,0,0,0)", ticklen=0, minorticklen=0, font=dict(color="rgba(0,0,0,0)"),
+                      currentvalue=dict(prefix="Flight progress: ", font=dict(color=TEXT, size=14), xanchor="left", offset=8),
+                      transition=dict(duration=0),
+                      steps=[dict(method="animate", label=f"{round(100 * (k + 1) / steps)}%",
+                                  args=[[str(k)], dict(frame=dict(duration=0, redraw=True), mode="immediate", transition=dict(duration=0))])
+                             for k in range(steps)])])
+    return fig

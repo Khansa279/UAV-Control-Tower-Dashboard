@@ -128,7 +128,7 @@ Evil Twin traffic is encrypted, which adds about 8 bytes per packet. This is lef
 
 ## 4. Network and physical data are kept apart
 
-The physical tables are audited above but not joined to network packets, and no dashboard chart uses them.
+The physical tables are audited above but not joined to network packets. They are analysed separately, one flight at a time, for Question 5 (see `physical_report.md`).
 
 - The row counts differ in every scenario and no shared identifier exists.
 - FDI physical data has no timestamp at all.
@@ -136,7 +136,7 @@ The physical tables are audited above but not joined to network packets, and no 
   22544 second(s) of clock time for 5,473 rows, so that clock is unreliable.
 - For Normal, DoS and Replay the clocks cover similar periods, but the dataset page does not document that they were synchronised.
 
-No claim is therefore made that a network event caused a change in flight.
+No claim is therefore made that a network event caused a change in flight, and the flight data is never merged with packets.
 
 ## 5. Limits on comparison
 
